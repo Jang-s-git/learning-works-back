@@ -11,7 +11,7 @@ spring:
   # DB 설정
   datasource:
     driver-class-name: oracle.jdbc.OracleDriver
-    url: jdbc:oracle:thin:@192.168.211.20:1521:XE
+    url: jdbc:oracle:thin:@learningworks:1521:XE
     username: LEARNING_WORKS
   # 파일 업로드 크기 제한 (교육 자료 파일 10MB)
   servlet:

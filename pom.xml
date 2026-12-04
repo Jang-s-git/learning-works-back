@@ -12,6 +12,7 @@
   <groupId>com</groupId>
   <artifactId>learningworks</artifactId>
   <version>0.0.1-SNAPSHOT</version>
+  <packaging>jar</packaging>
   <name>learningworks</name>
   <description />
   <url />
@@ -34,9 +35,9 @@
 
     <!-- lombok -->
     <dependency>
-      <groupId>org.projectlombok</groupId>
-      <artifactId>lombok</artifactId>
-      <scope>compile</scope>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <scope>provided</scope>
     </dependency>
 
     <!-- Gson -->
@@ -156,10 +157,46 @@
 
   <build>
     <plugins>
-      <plugin>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-maven-plugin</artifactId>
-      </plugin>
+        <!-- Spring Boot -->
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+        </plugin>
+
+        <!-- Java 21 + Lombok Annotation Processing -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <configuration>
+                <release>21</release>
+
+                <annotationProcessorPaths>
+                    <path>
+                        <groupId>org.projectlombok</groupId>
+                        <artifactId>lombok</artifactId>
+                    </path>
+                </annotationProcessorPaths>
+            </configuration>
+        </plugin>
+        <plugin>
+            <groupId>com.google.cloud.tools</groupId>
+            <artifactId>jib-maven-plugin</artifactId>
+            <version>3.5.2</version>
+            <configuration>
+                <from>
+                    <image>eclipse-temurin:21-jre</image>
+                </from>
+        
+                <to>
+                    <image>jangclara/jib-learningworks:0.0.1</image>
+                </to>
+        
+                <container>
+                    <mainClass>com.learningworks.LearningworksApplication</mainClass>
+                </container>
+            </configuration>
+        </plugin>
+        
     </plugins>
   </build>
 
